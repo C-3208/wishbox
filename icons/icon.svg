@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b2f86"/>
+      <stop offset="1" stop-color="#1b1136"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="36%" r="52%">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#f0a93b"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#4c2d92"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="190" r="250" fill="url(#glow)"/>
+
+  <!-- 盒身 -->
+  <rect x="150" y="238" width="212" height="150" rx="28" fill="url(#box)"/>
+  <!-- 丝带（盒身） -->
+  <rect x="238" y="290" width="36" height="98" rx="8" fill="#ff9ecb"/>
+  <!-- 盒盖 -->
+  <rect x="126" y="178" width="260" height="74" rx="24" fill="url(#lid)"/>
+  <!-- 丝带（盒盖） -->
+  <rect x="238" y="178" width="36" height="74" fill="#ff9ecb" opacity=".95"/>
+  <!-- 蝴蝶结 -->
+  <ellipse cx="206" cy="150" rx="48" ry="31" fill="#ffd166"/>
+  <ellipse cx="306" cy="150" rx="48" ry="31" fill="#ffd166"/>
+  <circle cx="256" cy="152" r="17" fill="#ffe9b0"/>
+</svg>

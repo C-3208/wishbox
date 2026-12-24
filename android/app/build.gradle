@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.wishbox.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.wishbox.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// 每次打包前，自动把上一级目录的网页应用复制进 assets，
+// 这样 index.html 只有一份，改了网页不用手动同步。
+tasks.register('copyWebAssets', Copy) {
+    from "${rootProject.projectDir}/../index.html"
+    from "${rootProject.projectDir}/../manifest.webmanifest"
+    from "${rootProject.projectDir}/../icons"
+    into "${projectDir}/src/main/assets"
+}
+
+tasks.named('preBuild') {
+    dependsOn 'copyWebAssets'
+}
